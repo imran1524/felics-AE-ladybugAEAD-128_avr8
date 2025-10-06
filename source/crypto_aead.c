@@ -158,11 +158,18 @@ static inline void linear_transform(State* st, const uint8_t A[8][8]){
     for(int i=0;i<BLOCK_SIZE;i++) bytes[i] = (uint8_t)((v >> (8*(BLOCK_SIZE-1-i))) & 0xFFu);
 #endif
 
-    for(int j=0;j<BLOCK_SIZE;j+=2){
-      for(int i=0;i<BLOCK_SIZE;i+=2){
-        sums[j]   = (sums[j]   + (uint64_t)bytes[i]*A[i][j]     + (uint64_t)bytes[i+1]*A[i+1][j])   % Mp;
-        sums[j+1] = (sums[j+1] + (uint64_t)bytes[i]*A[i][j+1]   + (uint64_t)bytes[i+1]*A[i+1][j+1]) % Mp;
-      }
+    // for(int j=0;j<BLOCK_SIZE;j+=2){
+    //   for(int i=0;i<BLOCK_SIZE;i+=2){
+    //     sums[j]   = (sums[j]   + (uint64_t)bytes[i]*A[i][j]     + (uint64_t)bytes[i+1]*A[i+1][j])   % Mp;
+    //     sums[j+1] = (sums[j+1] + (uint64_t)bytes[i]*A[i][j+1]   + (uint64_t)bytes[i+1]*A[i+1][j+1]) % Mp;
+    //   }
+    // }
+    for(int j = 0; j < BLOCK_SIZE; j++){
+      uint64_t acc = 0;
+      for(int i = 0; i < BLOCK_SIZE; i++){
+        acc += (uint64_t)bytes[i] * (uint64_t)A[i][j];
+        }
+        sums[j] = acc % Mp;
     }
 
 #ifdef LB_PACK_LE
