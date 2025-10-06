@@ -1,0 +1,217 @@
+
+./../build/felics_main_check.o:     file format elf32-avr
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 main_check.c
+00000000 l    d  .text	00000000 .text
+00000000 l    d  .data	00000000 .data
+00000000 l    d  .bss	00000000 .bss
+0000003e l       *ABS*	00000000 __SP_H__
+0000003d l       *ABS*	00000000 __SP_L__
+0000003f l       *ABS*	00000000 __SREG__
+0000003b l       *ABS*	00000000 __RAMPZ__
+00000000 l       *ABS*	00000000 __tmp_reg__
+00000001 l       *ABS*	00000000 __zero_reg__
+00000000 l    d  .text.startup.main	00000000 .text.startup.main
+00000000 l    d  .stab	00000000 .stab
+00000000 l    d  .stabstr	00000000 .stabstr
+00000000 l    d  .comment	00000000 .comment
+00000000 g     F .text.startup.main	00000142 main
+00000000         *UND*	00000000 InitializeDevice
+00000000         *UND*	00000000 InitializeState
+00000000         *UND*	00000000 PLAINTEXT_NAME
+00000000         *UND*	00000000 DisplayVerifyData
+00000000         *UND*	00000000 InitializeKey
+00000000         *UND*	00000000 KEY_NAME
+00000000         *UND*	00000000 InitializeAd
+00000000         *UND*	00000000 ASSOCIATED_NAME
+00000000         *UND*	00000000 InitializeNpub
+00000000         *UND*	00000000 BeginEncryption
+00000000         *UND*	00000000 crypto_aead_encrypt
+00000000         *UND*	00000000 EndEncryption
+00000000         *UND*	00000000 CIPHERTEXT_NAME
+00000000         *UND*	00000000 BeginDecryption
+00000000         *UND*	00000000 crypto_aead_decrypt
+00000000         *UND*	00000000 EndDecryption
+00000000         *UND*	00000000 StopDevice
+
+
+
+Disassembly of section .text.startup.main:
+
+00000000 <main>:
+#endif /* STM32L053 & DEBUG */
+
+
+/* Implementation-checking program. */
+int main()
+{
+   0:	af 92       	push	r10
+   2:	bf 92       	push	r11
+   4:	cf 92       	push	r12
+   6:	df 92       	push	r13
+   8:	ef 92       	push	r14
+   a:	ff 92       	push	r15
+   c:	0f 93       	push	r16
+   e:	1f 93       	push	r17
+  10:	cf 93       	push	r28
+  12:	df 93       	push	r29
+  14:	cd b7       	in	r28, 0x3d	; 61
+  16:	de b7       	in	r29, 0x3e	; 62
+  18:	c4 56       	subi	r28, 0x64	; 100
+  1a:	d1 09       	sbc	r29, r1
+  1c:	0f b6       	in	r0, 0x3f	; 63
+  1e:	f8 94       	cli
+  20:	de bf       	out	0x3e, r29	; 62
+  22:	0f be       	out	0x3f, r0	; 63
+  24:	cd bf       	out	0x3d, r28	; 61
+
+        RAM_DATA_BYTE ad[MAXTEST_BYTES_AD];
+
+        RAM_DATA_BYTE npub[CRYPTO_NPUBBYTES];
+
+        InitializeDevice();
+  26:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        InitializeState(state);
+  2a:	ce 01       	movw	r24, r28
+  2c:	8f 5a       	subi	r24, 0xAF	; 175
+  2e:	9f 4f       	sbci	r25, 0xFF	; 255
+  30:	0e 94 00 00 	call	0	; 0x0 <main>
+        DisplayVerifyData(state, MAXTEST_BYTES_M, PLAINTEXT_NAME);
+  34:	40 91 00 00 	lds	r20, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  38:	50 91 00 00 	lds	r21, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  3c:	60 e1       	ldi	r22, 0x10	; 16
+  3e:	70 e0       	ldi	r23, 0x00	; 0
+  40:	ce 01       	movw	r24, r28
+  42:	8f 5a       	subi	r24, 0xAF	; 175
+  44:	9f 4f       	sbci	r25, 0xFF	; 255
+  46:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        InitializeKey(key);
+  4a:	ce 01       	movw	r24, r28
+  4c:	8f 5b       	subi	r24, 0xBF	; 191
+  4e:	9f 4f       	sbci	r25, 0xFF	; 255
+  50:	0e 94 00 00 	call	0	; 0x0 <main>
+        DisplayVerifyData(key, CRYPTO_KEYBYTES, KEY_NAME);
+  54:	40 91 00 00 	lds	r20, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  58:	50 91 00 00 	lds	r21, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  5c:	60 e1       	ldi	r22, 0x10	; 16
+  5e:	70 e0       	ldi	r23, 0x00	; 0
+  60:	ce 01       	movw	r24, r28
+  62:	8f 5b       	subi	r24, 0xBF	; 191
+  64:	9f 4f       	sbci	r25, 0xFF	; 255
+  66:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        InitializeAd(ad, MAXTEST_BYTES_AD);
+  6a:	60 e1       	ldi	r22, 0x10	; 16
+  6c:	70 e0       	ldi	r23, 0x00	; 0
+  6e:	ce 01       	movw	r24, r28
+  70:	c1 96       	adiw	r24, 0x31	; 49
+  72:	0e 94 00 00 	call	0	; 0x0 <main>
+        DisplayVerifyData(ad, MAXTEST_BYTES_AD, ASSOCIATED_NAME);
+  76:	40 91 00 00 	lds	r20, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  7a:	50 91 00 00 	lds	r21, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  7e:	60 e1       	ldi	r22, 0x10	; 16
+  80:	70 e0       	ldi	r23, 0x00	; 0
+  82:	ce 01       	movw	r24, r28
+  84:	c1 96       	adiw	r24, 0x31	; 49
+  86:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        InitializeNpub(npub);
+  8a:	ce 01       	movw	r24, r28
+  8c:	81 96       	adiw	r24, 0x21	; 33
+  8e:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        BEGIN_ENCRYPTION();
+  92:	0e 94 00 00 	call	0	; 0x0 <main>
+        crypto_aead_encrypt(c, &clen, state, sizeof(state), ad, sizeof(ad), npub, key);
+  96:	ce 01       	movw	r24, r28
+  98:	8f 5b       	subi	r24, 0xBF	; 191
+  9a:	9f 4f       	sbci	r25, 0xFF	; 255
+  9c:	5c 01       	movw	r10, r24
+  9e:	80 97       	sbiw	r24, 0x20	; 32
+  a0:	6c 01       	movw	r12, r24
+  a2:	20 e1       	ldi	r18, 0x10	; 16
+  a4:	e2 2e       	mov	r14, r18
+  a6:	f1 2c       	mov	r15, r1
+  a8:	8e 01       	movw	r16, r28
+  aa:	0f 5c       	subi	r16, 0xCF	; 207
+  ac:	1f 4f       	sbci	r17, 0xFF	; 255
+  ae:	20 e1       	ldi	r18, 0x10	; 16
+  b0:	30 e0       	ldi	r19, 0x00	; 0
+  b2:	ae 01       	movw	r20, r28
+  b4:	4f 5a       	subi	r20, 0xAF	; 175
+  b6:	5f 4f       	sbci	r21, 0xFF	; 255
+  b8:	be 01       	movw	r22, r28
+  ba:	6f 59       	subi	r22, 0x9F	; 159
+  bc:	7f 4f       	sbci	r23, 0xFF	; 255
+  be:	80 97       	sbiw	r24, 0x20	; 32
+  c0:	0e 94 00 00 	call	0	; 0x0 <main>
+        END_ENCRYPTION();
+  c4:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        DisplayVerifyData(c, MAXTEST_BYTES_M + CRYPTO_ABYTES, CIPHERTEXT_NAME);
+  c8:	40 91 00 00 	lds	r20, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  cc:	50 91 00 00 	lds	r21, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  d0:	60 e2       	ldi	r22, 0x20	; 32
+  d2:	70 e0       	ldi	r23, 0x00	; 0
+  d4:	ce 01       	movw	r24, r28
+  d6:	01 96       	adiw	r24, 0x01	; 1
+  d8:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        BEGIN_DECRYPTION();
+  dc:	0e 94 00 00 	call	0	; 0x0 <main>
+        int valid = crypto_aead_decrypt(state, &mlen, c, clen, ad, sizeof(ad), npub, key);
+  e0:	a3 96       	adiw	r28, 0x23	; 35
+  e2:	2e ad       	ldd	r18, Y+62	; 0x3e
+  e4:	3f ad       	ldd	r19, Y+63	; 0x3f
+  e6:	a3 97       	sbiw	r28, 0x23	; 35
+  e8:	c6 01       	movw	r24, r12
+  ea:	ae 01       	movw	r20, r28
+  ec:	4f 5f       	subi	r20, 0xFF	; 255
+  ee:	5f 4f       	sbci	r21, 0xFF	; 255
+  f0:	be 01       	movw	r22, r28
+  f2:	6d 59       	subi	r22, 0x9D	; 157
+  f4:	7f 4f       	sbci	r23, 0xFF	; 255
+  f6:	c0 96       	adiw	r24, 0x30	; 48
+  f8:	0e 94 00 00 	call	0	; 0x0 <main>
+  fc:	8c 01       	movw	r16, r24
+        END_DECRYPTION();
+  fe:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        DisplayVerifyData(state, MAXTEST_BYTES_M, PLAINTEXT_NAME);
+ 102:	40 91 00 00 	lds	r20, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+ 106:	50 91 00 00 	lds	r21, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+ 10a:	60 e1       	ldi	r22, 0x10	; 16
+ 10c:	70 e0       	ldi	r23, 0x00	; 0
+ 10e:	ce 01       	movw	r24, r28
+ 110:	8f 5a       	subi	r24, 0xAF	; 175
+ 112:	9f 4f       	sbci	r25, 0xFF	; 255
+ 114:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        DONE();
+        StopDevice();
+ 118:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        return valid;
+}
+ 11c:	c8 01       	movw	r24, r16
+ 11e:	cc 59       	subi	r28, 0x9C	; 156
+ 120:	df 4f       	sbci	r29, 0xFF	; 255
+ 122:	0f b6       	in	r0, 0x3f	; 63
+ 124:	f8 94       	cli
+ 126:	de bf       	out	0x3e, r29	; 62
+ 128:	0f be       	out	0x3f, r0	; 63
+ 12a:	cd bf       	out	0x3d, r28	; 61
+ 12c:	df 91       	pop	r29
+ 12e:	cf 91       	pop	r28
+ 130:	1f 91       	pop	r17
+ 132:	0f 91       	pop	r16
+ 134:	ff 90       	pop	r15
+ 136:	ef 90       	pop	r14
+ 138:	df 90       	pop	r13
+ 13a:	cf 90       	pop	r12
+ 13c:	bf 90       	pop	r11
+ 13e:	af 90       	pop	r10
+ 140:	08 95       	ret

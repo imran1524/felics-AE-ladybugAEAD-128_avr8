@@ -1,0 +1,8 @@
+NAME=ladybug-128
+IMPLEMENTATION_VERSION=ref
+KEY_BYTES=16
+NPUB_BYTES=16
+NSEC_BYTES=0
+ABYTES=16
+EncryptCode=crypto_aead
+DecryptCode=crypto_aead

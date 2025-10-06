@@ -1,0 +1,14 @@
+#include <stddef.h>
+#include <stdint.h>
+
+const size_t expectedKeyLength         = 16;
+const size_t expectedNonceLength       = 16;
+const size_t expectedAssociatedLength  = 0;
+const size_t expectedPlaintextLength   = 0;
+const size_t expectedCiphertextLength  = 16;
+
+const unsigned char expectedKey[16]    = {0};
+const unsigned char expectedNonce[16]  = {0};
+const unsigned char expectedAssociated[1] = {0};  // ok even when len=0
+const unsigned char expectedPlaintext[1]  = {0};  // ok even when len=0
+const unsigned char expectedCiphertext[16] = {0}; // placeholder; not the cause of segfault

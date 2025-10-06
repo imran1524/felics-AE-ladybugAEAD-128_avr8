@@ -1,0 +1,542 @@
+
+./../build/felics_common.o:     file format elf32-avr
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 common.c
+00000000 l    d  .text	00000000 .text
+00000000 l    d  .data	00000000 .data
+00000000 l    d  .bss	00000000 .bss
+0000003e l       *ABS*	00000000 __SP_H__
+0000003d l       *ABS*	00000000 __SP_L__
+0000003f l       *ABS*	00000000 __SREG__
+0000003b l       *ABS*	00000000 __RAMPZ__
+00000000 l       *ABS*	00000000 __tmp_reg__
+00000001 l       *ABS*	00000000 __zero_reg__
+00000000 l    d  .text.uart_putchar	00000000 .text.uart_putchar
+00000000 l     F .text.uart_putchar	0000000c uart_putchar
+00000000 l    d  .rodata.DisplayData.str1.1	00000000 .rodata.DisplayData.str1.1
+00000000 l    d  .text.DisplayData	00000000 .text.DisplayData
+00000000 l    d  .rodata.BeginEncryption.str1.1	00000000 .rodata.BeginEncryption.str1.1
+00000000 l    d  .text.BeginEncryption	00000000 .text.BeginEncryption
+00000000 l    d  .rodata.EndEncryption.str1.1	00000000 .rodata.EndEncryption.str1.1
+00000000 l    d  .text.EndEncryption	00000000 .text.EndEncryption
+00000000 l    d  .rodata.BeginDecryption.str1.1	00000000 .rodata.BeginDecryption.str1.1
+00000000 l    d  .text.BeginDecryption	00000000 .text.BeginDecryption
+00000000 l    d  .rodata.EndDecryption.str1.1	00000000 .rodata.EndDecryption.str1.1
+00000000 l    d  .text.EndDecryption	00000000 .text.EndDecryption
+00000000 l    d  .text.InitializeDevice	00000000 .text.InitializeDevice
+00000000 l     O .data.mystdout	0000000e mystdout
+00000000 l    d  .text.StopDevice	00000000 .text.StopDevice
+00000000 l    d  .rodata.VerifyData.str1.1	00000000 .rodata.VerifyData.str1.1
+00000000 l    d  .text.VerifyData	00000000 .text.VerifyData
+00000000 l    d  .text.DisplayVerifyData	00000000 .text.DisplayVerifyData
+00000000 l    d  .text.InitializeKey	00000000 .text.InitializeKey
+00000000 l    d  .text.InitializeState	00000000 .text.InitializeState
+00000000 l    d  .text.InitializeData	00000000 .text.InitializeData
+00000000 l    d  .text.InitializeAd	00000000 .text.InitializeAd
+00000000 l    d  .text.InitializeNpub	00000000 .text.InitializeNpub
+00000000 l    d  .mmcu	00000000 .mmcu
+00000000 l    d  .data.mystdout	00000000 .data.mystdout
+00000000 l    d  .rodata.str1.1	00000000 .rodata.str1.1
+00000000 l    d  .data.ASSOCIATED_NAME	00000000 .data.ASSOCIATED_NAME
+00000000 l    d  .data.CIPHERTEXT_NAME	00000000 .data.CIPHERTEXT_NAME
+00000000 l    d  .data.PLAINTEXT_NAME	00000000 .data.PLAINTEXT_NAME
+00000000 l    d  .data.KEY_NAME	00000000 .data.KEY_NAME
+00000000 l    d  .stab	00000000 .stab
+00000000 l    d  .stabstr	00000000 .stabstr
+00000000 l    d  .comment	00000000 .comment
+00000000 g     F .text.DisplayData	00000068 DisplayData
+00000000         *UND*	00000000 printf
+00000000         *UND*	00000000 putchar
+00000000 g     F .text.BeginEncryption	00000008 BeginEncryption
+00000000         *UND*	00000000 puts
+00000000 g     F .text.EndEncryption	00000008 EndEncryption
+00000000 g     F .text.BeginDecryption	00000008 BeginDecryption
+00000000 g     F .text.EndDecryption	00000008 EndDecryption
+00000000 g     F .text.InitializeDevice	0000000e InitializeDevice
+00000000         *UND*	00000000 __iob
+00000000 g     F .text.StopDevice	00000004 StopDevice
+00000000 g     F .text.VerifyData	00000158 VerifyData
+00000000 g     O .data.PLAINTEXT_NAME	00000002 PLAINTEXT_NAME
+00000000         *UND*	00000000 strcmp
+00000000 g     O .data.CIPHERTEXT_NAME	00000002 CIPHERTEXT_NAME
+00000000         *UND*	00000000 expectedPlaintext
+00000000         *UND*	00000000 expectedCiphertext
+00000000 g     O .data.KEY_NAME	00000002 KEY_NAME
+00000000         *UND*	00000000 expectedKey
+00000000 g     O .data.ASSOCIATED_NAME	00000002 ASSOCIATED_NAME
+00000000         *UND*	00000000 expectedAssociated
+00000000 g     F .text.DisplayVerifyData	00000020 DisplayVerifyData
+00000000 g     F .text.InitializeKey	00000012 InitializeKey
+00000000 g     F .text.InitializeState	00000012 InitializeState
+00000000 g     F .text.InitializeData	0000001c InitializeData
+00000000 g     F .text.InitializeAd	0000000a InitializeAd
+00000000         *UND*	00000000 memcpy
+00000000 g     F .text.InitializeNpub	00000012 InitializeNpub
+00000000         *UND*	00000000 expectedNonce
+00000000 g     O .mmcu	00000004 _simavr_console_register
+00000004 g     O .mmcu	00000002 _mmcu
+00000006 g     O .mmcu	00000006 _AVR_MMCU_TAG_FREQUENCY235
+0000000c g     O .mmcu	00000042 _AVR_MMCU_TAG_NAME
+00000000         *UND*	00000000 __do_copy_data
+
+
+
+Disassembly of section .text.uart_putchar:
+
+00000000 <uart_putchar>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	5d 9b       	sbis	0x0b, 5	; 11
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	00 c0       	rjmp	.+0      	; 0x4 <uart_putchar+0x4>
+   4:	8c b9       	out	0x0c, r24	; 12
+   6:	90 e0       	ldi	r25, 0x00	; 0
+   8:	80 e0       	ldi	r24, 0x00	; 0
+   a:	08 95       	ret
+
+Disassembly of section .text.DisplayData:
+
+00000000 <DisplayData>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	ef 92       	push	r14
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	ff 92       	push	r15
+   4:	0f 93       	push	r16
+   6:	1f 93       	push	r17
+   8:	cf 93       	push	r28
+   a:	df 93       	push	r29
+   c:	7c 01       	movw	r14, r24
+   e:	8b 01       	movw	r16, r22
+}
+  10:	5f 93       	push	r21
+  12:	4f 93       	push	r20
+  14:	80 e0       	ldi	r24, 0x00	; 0
+  16:	90 e0       	ldi	r25, 0x00	; 0
+  18:	9f 93       	push	r25
+  1a:	8f 93       	push	r24
+  1c:	0e 94 00 00 	call	0	; 0x0 <DisplayData>
+  20:	e7 01       	movw	r28, r14
+  22:	0e 0d       	add	r16, r14
+  24:	1f 1d       	adc	r17, r15
+  26:	0f 90       	pop	r0
+  28:	0f 90       	pop	r0
+  2a:	0f 90       	pop	r0
+  2c:	0f 90       	pop	r0
+  2e:	80 e0       	ldi	r24, 0x00	; 0
+  30:	e8 2e       	mov	r14, r24
+  32:	80 e0       	ldi	r24, 0x00	; 0
+  34:	f8 2e       	mov	r15, r24
+  36:	c0 17       	cp	r28, r16
+  38:	d1 07       	cpc	r29, r17
+  3a:	01 f4       	brne	.+0      	; 0x3c <DisplayData+0x3c>
+  3c:	8a e0       	ldi	r24, 0x0A	; 10
+  3e:	90 e0       	ldi	r25, 0x00	; 0
+  40:	df 91       	pop	r29
+  42:	cf 91       	pop	r28
+  44:	1f 91       	pop	r17
+  46:	0f 91       	pop	r16
+  48:	ff 90       	pop	r15
+  4a:	ef 90       	pop	r14
+  4c:	0c 94 00 00 	jmp	0	; 0x0 <DisplayData>
+  50:	89 91       	ld	r24, Y+
+  52:	1f 92       	push	r1
+  54:	8f 93       	push	r24
+  56:	ff 92       	push	r15
+  58:	ef 92       	push	r14
+  5a:	0e 94 00 00 	call	0	; 0x0 <DisplayData>
+  5e:	0f 90       	pop	r0
+  60:	0f 90       	pop	r0
+  62:	0f 90       	pop	r0
+  64:	0f 90       	pop	r0
+  66:	00 c0       	rjmp	.+0      	; 0x68 <__SREG__+0x29>
+
+Disassembly of section .text.BeginEncryption:
+
+00000000 <BeginEncryption>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	80 e0       	ldi	r24, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e0       	ldi	r25, 0x00	; 0
+   4:	0c 94 00 00 	jmp	0	; 0x0 <BeginEncryption>
+
+Disassembly of section .text.EndEncryption:
+
+00000000 <EndEncryption>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	80 e0       	ldi	r24, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e0       	ldi	r25, 0x00	; 0
+   4:	0c 94 00 00 	jmp	0	; 0x0 <EndEncryption>
+
+Disassembly of section .text.BeginDecryption:
+
+00000000 <BeginDecryption>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	80 e0       	ldi	r24, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e0       	ldi	r25, 0x00	; 0
+   4:	0c 94 00 00 	jmp	0	; 0x0 <BeginDecryption>
+
+Disassembly of section .text.EndDecryption:
+
+00000000 <EndDecryption>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	80 e0       	ldi	r24, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e0       	ldi	r25, 0x00	; 0
+   4:	0c 94 00 00 	jmp	0	; 0x0 <EndDecryption>
+
+Disassembly of section .text.InitializeDevice:
+
+00000000 <InitializeDevice>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	80 e0       	ldi	r24, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e0       	ldi	r25, 0x00	; 0
+   4:	90 93 00 00 	sts	0x0000, r25	; 0x800000 <__SREG__+0x7fffc1>
+   8:	80 93 00 00 	sts	0x0000, r24	; 0x800000 <__SREG__+0x7fffc1>
+   c:	08 95       	ret
+
+Disassembly of section .text.StopDevice:
+
+00000000 <StopDevice>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	88 95       	sleep
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	08 95       	ret
+
+Disassembly of section .text.VerifyData:
+
+00000000 <VerifyData>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	af 92       	push	r10
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	bf 92       	push	r11
+   4:	cf 92       	push	r12
+   6:	df 92       	push	r13
+   8:	ef 92       	push	r14
+   a:	ff 92       	push	r15
+   c:	1f 93       	push	r17
+   e:	cf 93       	push	r28
+}
+  10:	df 93       	push	r29
+  12:	5c 01       	movw	r10, r24
+  14:	d6 2f       	mov	r29, r22
+  16:	17 2f       	mov	r17, r23
+  18:	60 91 00 00 	lds	r22, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  1c:	70 91 00 00 	lds	r23, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  20:	8d 2f       	mov	r24, r29
+  22:	91 2f       	mov	r25, r17
+  24:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  28:	e0 e1       	ldi	r30, 0x10	; 16
+  2a:	ce 2e       	mov	r12, r30
+  2c:	d1 2c       	mov	r13, r1
+  2e:	89 2b       	or	r24, r25
+  30:	01 f0       	breq	.+0      	; 0x32 <VerifyData+0x32>
+  32:	d1 2c       	mov	r13, r1
+  34:	c1 2c       	mov	r12, r1
+  36:	60 91 00 00 	lds	r22, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  3a:	70 91 00 00 	lds	r23, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  3e:	8d 2f       	mov	r24, r29
+  40:	91 2f       	mov	r25, r17
+  42:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  46:	50 e0       	ldi	r21, 0x00	; 0
+  48:	e5 2e       	mov	r14, r21
+  4a:	50 e0       	ldi	r21, 0x00	; 0
+  4c:	f5 2e       	mov	r15, r21
+  4e:	89 2b       	or	r24, r25
+  50:	01 f4       	brne	.+0      	; 0x52 <VerifyData+0x52>
+  52:	60 e0       	ldi	r22, 0x00	; 0
+  54:	e6 2e       	mov	r14, r22
+  56:	60 e0       	ldi	r22, 0x00	; 0
+  58:	f6 2e       	mov	r15, r22
+  5a:	70 e2       	ldi	r23, 0x20	; 32
+  5c:	c7 2e       	mov	r12, r23
+  5e:	d1 2c       	mov	r13, r1
+  60:	60 91 00 00 	lds	r22, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  64:	70 91 00 00 	lds	r23, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  68:	8d 2f       	mov	r24, r29
+  6a:	91 2f       	mov	r25, r17
+  6c:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  70:	89 2b       	or	r24, r25
+  72:	01 f4       	brne	.+0      	; 0x74 <VerifyData+0x74>
+  74:	30 e0       	ldi	r19, 0x00	; 0
+  76:	e3 2e       	mov	r14, r19
+  78:	30 e0       	ldi	r19, 0x00	; 0
+  7a:	f3 2e       	mov	r15, r19
+  7c:	40 e1       	ldi	r20, 0x10	; 16
+  7e:	c4 2e       	mov	r12, r20
+  80:	d1 2c       	mov	r13, r1
+  82:	60 91 00 00 	lds	r22, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  86:	70 91 00 00 	lds	r23, 0x0000	; 0x800000 <__SREG__+0x7fffc1>
+  8a:	8d 2f       	mov	r24, r29
+  8c:	91 2f       	mov	r25, r17
+  8e:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  92:	89 2b       	or	r24, r25
+  94:	01 f0       	breq	.+0      	; 0x96 <VerifyData+0x96>
+  96:	c1 14       	cp	r12, r1
+  98:	d1 04       	cpc	r13, r1
+  9a:	01 f4       	brne	.+0      	; 0x9c <VerifyData+0x9c>
+  9c:	df 91       	pop	r29
+  9e:	cf 91       	pop	r28
+  a0:	1f 91       	pop	r17
+  a2:	ff 90       	pop	r15
+  a4:	ef 90       	pop	r14
+  a6:	df 90       	pop	r13
+  a8:	cf 90       	pop	r12
+  aa:	bf 90       	pop	r11
+  ac:	af 90       	pop	r10
+  ae:	08 95       	ret
+  b0:	90 e0       	ldi	r25, 0x00	; 0
+  b2:	e9 2e       	mov	r14, r25
+  b4:	90 e0       	ldi	r25, 0x00	; 0
+  b6:	f9 2e       	mov	r15, r25
+  b8:	20 e1       	ldi	r18, 0x10	; 16
+  ba:	c2 2e       	mov	r12, r18
+  bc:	d1 2c       	mov	r13, r1
+  be:	1f 93       	push	r17
+  c0:	df 93       	push	r29
+  c2:	80 e0       	ldi	r24, 0x00	; 0
+  c4:	90 e0       	ldi	r25, 0x00	; 0
+  c6:	9f 93       	push	r25
+  c8:	8f 93       	push	r24
+  ca:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  ce:	e7 01       	movw	r28, r14
+  d0:	75 01       	movw	r14, r10
+  d2:	cc 0e       	add	r12, r28
+  d4:	dd 1e       	adc	r13, r29
+  d6:	0f 90       	pop	r0
+  d8:	0f 90       	pop	r0
+  da:	0f 90       	pop	r0
+  dc:	0f 90       	pop	r0
+  de:	11 e0       	ldi	r17, 0x01	; 1
+  e0:	80 e0       	ldi	r24, 0x00	; 0
+  e2:	a8 2e       	mov	r10, r24
+  e4:	80 e0       	ldi	r24, 0x00	; 0
+  e6:	b8 2e       	mov	r11, r24
+  e8:	89 91       	ld	r24, Y+
+  ea:	1f 92       	push	r1
+  ec:	8f 93       	push	r24
+  ee:	bf 92       	push	r11
+  f0:	af 92       	push	r10
+  f2:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+  f6:	f7 01       	movw	r30, r14
+  f8:	81 91       	ld	r24, Z+
+  fa:	7f 01       	movw	r14, r30
+  fc:	fe 01       	movw	r30, r28
+  fe:	31 97       	sbiw	r30, 0x01	; 1
+ 100:	0f 90       	pop	r0
+ 102:	0f 90       	pop	r0
+ 104:	0f 90       	pop	r0
+ 106:	0f 90       	pop	r0
+ 108:	90 81       	ld	r25, Z
+ 10a:	98 13       	cpse	r25, r24
+ 10c:	10 e0       	ldi	r17, 0x00	; 0
+ 10e:	cc 15       	cp	r28, r12
+ 110:	dd 05       	cpc	r29, r13
+ 112:	01 f4       	brne	.+0      	; 0x114 <VerifyData+0x114>
+ 114:	8a e0       	ldi	r24, 0x0A	; 10
+ 116:	90 e0       	ldi	r25, 0x00	; 0
+ 118:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+ 11c:	11 23       	and	r17, r17
+ 11e:	01 f0       	breq	.+0      	; 0x120 <VerifyData+0x120>
+ 120:	80 e0       	ldi	r24, 0x00	; 0
+ 122:	90 e0       	ldi	r25, 0x00	; 0
+ 124:	df 91       	pop	r29
+ 126:	cf 91       	pop	r28
+ 128:	1f 91       	pop	r17
+ 12a:	ff 90       	pop	r15
+ 12c:	ef 90       	pop	r14
+ 12e:	df 90       	pop	r13
+ 130:	cf 90       	pop	r12
+ 132:	bf 90       	pop	r11
+ 134:	af 90       	pop	r10
+ 136:	0c 94 00 00 	jmp	0	; 0x0 <VerifyData>
+ 13a:	80 e0       	ldi	r24, 0x00	; 0
+ 13c:	90 e0       	ldi	r25, 0x00	; 0
+ 13e:	0e 94 00 00 	call	0	; 0x0 <VerifyData>
+ 142:	df 91       	pop	r29
+ 144:	cf 91       	pop	r28
+ 146:	1f 91       	pop	r17
+ 148:	ff 90       	pop	r15
+ 14a:	ef 90       	pop	r14
+ 14c:	df 90       	pop	r13
+ 14e:	cf 90       	pop	r12
+ 150:	bf 90       	pop	r11
+ 152:	af 90       	pop	r10
+ 154:	0c 94 00 00 	jmp	0	; 0x0 <VerifyData>
+
+Disassembly of section .text.DisplayVerifyData:
+
+00000000 <DisplayVerifyData>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	0f 93       	push	r16
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	1f 93       	push	r17
+   4:	cf 93       	push	r28
+   6:	df 93       	push	r29
+   8:	ec 01       	movw	r28, r24
+   a:	8a 01       	movw	r16, r20
+   c:	0e 94 00 00 	call	0	; 0x0 <DisplayVerifyData>
+}
+  10:	b8 01       	movw	r22, r16
+  12:	ce 01       	movw	r24, r28
+  14:	df 91       	pop	r29
+  16:	cf 91       	pop	r28
+  18:	1f 91       	pop	r17
+  1a:	0f 91       	pop	r16
+  1c:	0c 94 00 00 	jmp	0	; 0x0 <DisplayVerifyData>
+
+Disassembly of section .text.InitializeKey:
+
+00000000 <InitializeKey>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeKey+0x10>
+}
+  10:	08 95       	ret
+
+Disassembly of section .text.InitializeState:
+
+00000000 <InitializeState>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeState+0x10>
+}
+  10:	08 95       	ret
+
+Disassembly of section .text.InitializeData:
+
+00000000 <InitializeData>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	30 e0       	ldi	r19, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	20 e0       	ldi	r18, 0x00	; 0
+   4:	26 17       	cp	r18, r22
+   6:	37 07       	cpc	r19, r23
+   8:	01 f4       	brne	.+0      	; 0xa <InitializeData+0xa>
+   a:	08 95       	ret
+   c:	46 2f       	mov	r20, r22
+   e:	42 1b       	sub	r20, r18
+}
+  10:	fc 01       	movw	r30, r24
+  12:	41 93       	st	Z+, r20
+  14:	cf 01       	movw	r24, r30
+  16:	2f 5f       	subi	r18, 0xFF	; 255
+  18:	3f 4f       	sbci	r19, 0xFF	; 255
+  1a:	00 c0       	rjmp	.+0      	; 0x1c <_AVR_MMCU_TAG_NAME+0x10>
+
+Disassembly of section .text.InitializeAd:
+
+00000000 <InitializeAd>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	ab 01       	movw	r20, r22
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	60 e0       	ldi	r22, 0x00	; 0
+   4:	70 e0       	ldi	r23, 0x00	; 0
+   6:	0c 94 00 00 	jmp	0	; 0x0 <InitializeAd>
+
+Disassembly of section .text.InitializeNpub:
+
+00000000 <InitializeNpub>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeNpub+0x10>
+}
+  10:	08 95       	ret
