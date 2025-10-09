@@ -1,0 +1,227 @@
+[32mPlaintext:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mExpected Plaintext:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mCORRECT!.
+[0m[32mKey:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mExpected Key:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mCORRECT!.
+[0m[32mAssociatedData:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mExpected AssociatedData:.
+[0m[32m00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 .
+[0m[32mCORRECT!.
+[0m[32m->Encryption begin.
+[0m[32m[ladybug] ENC SCENARIO=0 mlen=16 adlen=16..
+[0m[32m[core pre-RC] x0 = 80 40 07 08 00 00 00 00.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = 1e 77 7e b1 7f 4a 7c 15.
+[0m[32m[core pre-RC] x0 = 23 4a 1e 38 11 75 26 00.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 07 75 74 b0 94 d6 2e d3.
+[0m[32m[core pre-RC] x0 = 16 78 0e 22 65 53 65 1a.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = a1 99 5f 40 ef be 4f 70.
+[0m[32m[core pre-RC] x0 = 2d 09 6c 6b 4a 74 48 57.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 47 00 8a 0c b9 c8 81 5f.
+[0m[32m[core pre-RC] x0 = 2c 7a 27 3a 0f 4e 2c 00.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = d7 40 10 64 1f 5d ee e1.
+[0m[32m[core pre-RC] x0 = 19 65 63 1b 14 22 3b 7d.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 68 37 5d b8 54 8b 82 c8.
+[0m[32m[core pre-RC] x0 = 72 40 43 53 5d 2c 54 49.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = a1 a6 f2 ab 8b e5 43 63.
+[0m[32m[core pre-RC] x0 = 74 1e 67 39 2a 41 75 57.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = fb 3a c4 5d 04 1d 4e c0.
+[0m[32m[init] x0 = 7b 76 4a 71 43 07 5d 5a.
+[0m[32m[core pre-RC] x0 = 7b 76 4a 71 43 07 5d 5a.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = e5 41 33 c8 3c 4d 21 4f.
+[0m[32m[core pre-RC] x0 = 39 56 3f 77 69 69 1f 14.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 1d 69 55 ff ec ca 17 c7.
+[0m[32m[core pre-RC] x0 = 33 64 10 33 5a 6e 3d 0b.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = 84 85 41 51 d0 83 17 61.
+[0m[32m[core pre-RC] x0 = 4e 49 4c 5a 3d 22 48 18.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 24 40 aa 3d ce 9e 81 10.
+[0m[32m[core pre-RC] x0 = 6d 4a 72 40 37 6b 7d 62.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = 96 70 45 1e 27 78 bf 83.
+[0m[32m[core pre-RC] x0 = 78 73 5d 58 6c 3f 12 11.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 09 21 63 fb 2c 96 ab a4.
+[0m[32m[core pre-RC] x0 = 77 21 52 3c 14 06 10 09.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = a4 c7 e3 c4 c2 cf 07 23.
+[0m[32m[core pre-RC] x0 = 2e 5a 5a 29 38 03 05 07.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = a1 7e f9 4d 16 5f 3e 90.
+[0m[32m[core pre-RC] x0 = 45 55 5d 6c 69 01 5f 76.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = db 62 24 d5 16 4b 23 63.
+[0m[32m[core pre-RC] x0 = 23 26 78 3f 75 58 7c 34.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 07 19 12 b7 f0 fb 74 e7.
+[0m[32m[core pre-RC] x0 = 4c 1e 5c 04 1f 62 64 0f.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = fb ff 0d 66 95 8f 4e 65.
+[0m[32m[core pre-RC] x0 = 40 15 77 25 64 16 77 33.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 2a 1c 91 42 97 aa be 3b.
+[0m[32m[core pre-RC] x0 = 77 44 28 38 7a 2c 2b 18.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = 8c 7e 1f 66 6a 3f e9 f9.
+[0m[32m[core pre-RC] x0 = 57 0e 46 6a 34 39 23 75.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 26 5c 78 c9 74 90 9a c0.
+[0m[32m[core pre-RC] x0 = 2e 79 3f 61 54 2b 29 5d.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = fd 9f 8e 99 82 e2 3e 77.
+[0m[32m[core pre-RC] x0 = 70 4a 1b 79 36 45 46 7a.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = ff 6e b8 1d 18 19 7d ed.
+[0m[32m[core pre-RC] x0 = 49 65 44 61 1a 51 2b 28.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = d7 52 3d d8 65 1b 57 3d.
+[0m[32m[core pre-RC] x0 = 1a 14 45 61 75 79 0c 04.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 3e 2b 2f e9 f0 da 04 d7.
+[0m[32m[core pre-RC] x0 = 5c 41 3d 02 66 10 10 0c.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = eb a0 6c 60 ec fd 3a 66.
+[0m[32m[core pre-RC] x0 = 48 05 5f 3c 78 47 5f 50.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 22 0c b9 5b 8b fb 96 58.
+[0m[32m[core pre-RC] x0 = 76 67 75 64 18 1c 70 6f.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = 8d 5d 42 3a 08 0f b2 8e.
+[0m[32m[core pre-RC] x0 = 36 77 14 0b 69 48 12 45.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 47 25 2a a8 29 e1 ab f0.
+[0m[32m[core pre-RC] x0 = 05 00 7c 37 19 72 7e 2f.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = d6 e6 cd cf cf bb 69 05.
+[0m[32m[core pre-RC] x0 = 74 63 22 04 04 36 77 43.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = fb 47 81 60 2a 6a 4c d4.
+[0m[32m[after AD] x0 = 21 31 01 24 26 78 5a 74.
+[0m[32m[ladybug] msg: mlen=16 rate=8 full=2 rem=0..
+[0m[32m[core pre-RC] x0 = 21 31 01 24 26 78 5a 74.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = bf 06 78 9d 59 32 26 61.
+[0m[32m[core pre-RC] x0 = 58 62 73 6c 43 44 76 69.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 7c 5d 19 e4 c6 e7 7e ba.
+[0m[32m[core pre-RC] x0 = 01 1e 2d 70 73 3d 26 7c.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = b6 ff 7c 12 f9 d0 0c 16.
+[0m[32m[core pre-RC] x0 = 4c 64 14 70 02 53 75 16.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 26 6d f2 17 f1 ef bc 1e.
+[0m[32m[core pre-RC] x0 = 64 21 3f 0f 37 32 04 28.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = 9f 1b 08 51 27 21 c6 c9.
+[0m[32m[core pre-RC] x0 = 58 5f 44 4e 06 28 45 70.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 29 0d 7a ed 46 81 fc c5.
+[0m[32m[core pre-RC] x0 = 66 41 6a 60 40 3f 0e 02.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = b5 a7 db 98 96 f6 19 28.
+[0m[32m[core pre-RC] x0 = 5b 03 5e 52 27 0c 0f 5e.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = d4 27 fd 36 09 50 34 c9.
+[0m[32m[core pre-RC] x0 = 59 05 52 69 03 09 4e 4d.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = c7 32 2b d0 7c 43 32 58.
+[0m[32m[core pre-RC] x0 = 53 5a 05 04 3a 2f 2b 39.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 77 65 6f 8c bf 8c 23 ea.
+[0m[32m[core pre-RC] x0 = 39 38 5a 7a 7e 73 43 62.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = 8e d9 0b 18 f4 9e 69 08.
+[0m[32m[core pre-RC] x0 = 4a 2a 16 2d 4e 0d 18 72.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 20 23 f0 4a bd b1 d1 7a.
+[0m[32m[core pre-RC] x0 = 58 39 2a 5e 67 35 36 21.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = a3 03 1d 00 77 26 f4 c0.
+[0m[32m[core pre-RC] x0 = 33 42 03 3d 35 2a 57 54.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 42 10 3d 9e 75 83 ee e1.
+[0m[32m[core pre-RC] x0 = 5b 3c 12 3b 2e 02 1a 2a.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = 88 da a3 c3 f8 cb 0d 00.
+[0m[32m[core pre-RC] x0 = 6c 41 7e 48 75 3b 05 0b.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = e3 65 dd 2c 5b 67 3e 9c.
+[0m[32m[core pre-RC] x0 = 7b 60 17 60 50 7d 2c 07.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = e5 57 6e d9 2f 37 50 12.
+[0m[32m[core pre-RC] x0 = 58 35 4e 73 3f 2b 39 3b.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 7c 0a 24 fb ba 88 31 e8.
+[0m[32m[core pre-RC] x0 = 57 1f 0c 39 48 0b 18 30.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = e0 fe 5d 5b c2 e6 32 5a.
+[0m[32m[core pre-RC] x0 = 72 04 1d 17 04 38 58 0d.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 18 0d fb 70 f7 84 91 05.
+[0m[32m[core pre-RC] x0 = 28 45 4b 50 24 0a 29 77.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = d3 7f 7c 0e 34 19 eb 96.
+[0m[32m[core pre-RC] x0 = 64 60 22 60 29 53 24 5b.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 15 32 1c c3 69 fa 9d ee.
+[0m[32m[core pre-RC] x0 = 0d 0b 7b 1c 7a 5b 32 25.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = de ed ca e4 ac 92 25 0f.
+[0m[32m[core pre-RC] x0 = 4a 08 15 4e 71 47 1d 76.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = c5 2c b6 2a 5f 1b 26 e1.
+[0m[32m[before finalize] x0 = 0b 0d 41 26 1c 2e 42 30.
+[0m[32m[core pre-RC] x0 = 0b 0d 41 26 1c 2e 42 30.
+[0m[32m[rc ] = 9e 37 79 b9 7f 4a 7c 15.
+[0m[32m[core post-RC] x0 = 95 3a 38 9f 63 64 3e 25.
+[0m[32m[core pre-RC] x0 = 35 09 1c 4a 42 25 1e 7d.
+[0m[32m[rc ] = 24 3f 6a 88 85 a3 08 d3.
+[0m[32m[core post-RC] x0 = 11 36 76 c2 c7 86 16 ae.
+[0m[32m[core pre-RC] x0 = 4c 07 75 3a 0d 0c 2c 6e.
+[0m[32m[rc ] = b7 e1 51 62 8a ed 2a 6a.
+[0m[32m[core post-RC] x0 = fb e6 24 58 87 e1 06 04.
+[0m[32m[core pre-RC] x0 = 23 1c 14 6b 35 4f 6a 36.
+[0m[32m[rc ] = 6a 09 e6 67 f3 bc c9 08.
+[0m[32m[core post-RC] x0 = 49 15 f2 0c c6 f3 a3 3e.
+[0m[32m[core pre-RC] x0 = 2b 2c 5e 01 16 67 4a 29.
+[0m[32m[rc ] = fb 3a 37 5e 10 13 c2 e1.
+[0m[32m[core post-RC] x0 = d0 16 69 5f 06 74 88 c8.
+[0m[32m[core pre-RC] x0 = 7c 72 21 0d 71 37 19 19.
+[0m[32m[rc ] = 71 52 3e a3 40 a9 b9 b5.
+[0m[32m[core post-RC] x0 = 0d 20 1f ae 31 9e a0 ac.
+[0m[32m[core pre-RC] x0 = 41 39 0e 33 65 15 60 19.
+[0m[32m[rc ] = d3 e6 b1 f8 d6 c9 17 2a.
+[0m[32m[core post-RC] x0 = 92 df bf cb b3 dc 77 33.
+[0m[32m[core pre-RC] x0 = 0b 51 40 44 70 24 3c 3d.
+[0m[32m[rc ] = 8f 24 a3 64 2e 5c 3b 97.
+[0m[32m[core post-RC] x0 = 84 75 e3 20 5e 78 07 aa.
+[0m[32m[ladybug] tag(computed)= 38 72 25 40 69 16 1d 51 08 5d 35 5e 41 3b 50 40..
+[0m[32mCT:.
+[0m[32m21 31 01 24 26 78 5a 74 59 05 52 69 03 09 4e 4d .
+[0m[32mTAG:.
+[0m[32m38 72 25 40 69 16 1d 51 08 5d 35 5e 41 3b 50 40 .
+[0m[32mLEN(m,ad):.
+[0m[32m10 10 .
+[0m[32m->Encryption end.
+[0m[32mCiphertext:.
+[0m[32m21 31 01 24 26 78 5a 74 59 05 52 69 03 09 4e 4d 38 72 25 40 69 16 1d 51 08 5d 35 5e 41 3b 50 40 .
+[0m[32mExpected Ciphertext:.
+[0m[32m17 6d 6b 0d 1e 55 2b 5a 3c 4c 22 39 37 51 2b 1b 0c 13 69 1f 1c 02 20 5f 38 51 3a 47 0a 54 38 74 .
+[0m[32mWRONG!.
+[0m

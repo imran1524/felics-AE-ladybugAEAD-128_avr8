@@ -1,0 +1,14 @@
+NAME=ladybug-128_vavr8
+TYPE=aead
+ARCHITECTURE=AVR
+IMPLEMENTATION_VERSION=ref
+
+KEY_BYTES=16
+NPUB_BYTES=16
+NSEC_BYTES=0
+ABYTES=16
+
+EncryptCode=crypto_aead_encrypt
+DecryptCode=crypto_aead_decrypt
+
+SOURCE_FILES=crypto_aead.c,test_vectors.c
