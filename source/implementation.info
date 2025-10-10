@@ -1,6 +1,14 @@
-cipher_name: ladybug-128_vavr8
-cipher_type: aead
-architecture: AVR
-implementation_version: ref
-Platforms: AVR
-source_files: crypto_aead.c,test_vectors.c
+cipher = ladybug-128
+cipher_type = aead
+architecture = AVR
+implementation_version = avr8
+variant = avr8
+
+# List the .c files here (this is fine with extensions)
+source_files = avr_glue.c,crypto_aead.c,test_vectors.c
+
+# Buckets MUST be basenames that match .o files in build/
+EncryptCode = crypto_aead
+DecryptCode = crypto_aead
+CommonCode  = avr_glue
+SupportCode = test_vectors

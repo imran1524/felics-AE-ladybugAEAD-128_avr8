@@ -1,0 +1,166 @@
+
+./../build/felics_main_bench.o:     file format elf32-avr
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 main_bench.c
+00000000 l    d  .text	00000000 .text
+00000000 l    d  .data	00000000 .data
+00000000 l    d  .bss	00000000 .bss
+0000003e l       *ABS*	00000000 __SP_H__
+0000003d l       *ABS*	00000000 __SP_L__
+0000003f l       *ABS*	00000000 __SREG__
+0000003b l       *ABS*	00000000 __RAMPZ__
+00000000 l       *ABS*	00000000 __tmp_reg__
+00000001 l       *ABS*	00000000 __zero_reg__
+00000000 l    d  .text.startup.main	00000000 .text.startup.main
+00000000 l    d  .stab	00000000 .stab
+00000000 l    d  .stabstr	00000000 .stabstr
+00000000 l    d  .comment	00000000 .comment
+00000000 g     F .text.startup.main	000000dc main
+00000000         *UND*	00000000 InitializeDevice
+00000000         *UND*	00000000 InitializeData
+00000000         *UND*	00000000 InitializeKey
+00000000         *UND*	00000000 InitializeAd
+00000000         *UND*	00000000 InitializeNpub
+00000000         *UND*	00000000 BeginEncryption
+00000000         *UND*	00000000 crypto_aead_encrypt
+00000000         *UND*	00000000 EndEncryption
+00000000         *UND*	00000000 BeginDecryption
+00000000         *UND*	00000000 crypto_aead_decrypt
+00000000         *UND*	00000000 EndDecryption
+00000000         *UND*	00000000 StopDevice
+
+
+
+Disassembly of section .text.startup.main:
+
+00000000 <main>:
+#define ASSOCIATED_DATA_SIZE 16
+
+
+/* Performance-measurement program. */
+int main()
+{
+   0:	af 92       	push	r10
+   2:	bf 92       	push	r11
+   4:	cf 92       	push	r12
+   6:	df 92       	push	r13
+   8:	ef 92       	push	r14
+   a:	ff 92       	push	r15
+   c:	0f 93       	push	r16
+   e:	1f 93       	push	r17
+  10:	cf 93       	push	r28
+  12:	df 93       	push	r29
+  14:	cd b7       	in	r28, 0x3d	; 61
+  16:	de b7       	in	r29, 0x3e	; 62
+  18:	c4 56       	subi	r28, 0x64	; 100
+  1a:	d1 09       	sbc	r29, r1
+  1c:	0f b6       	in	r0, 0x3f	; 63
+  1e:	f8 94       	cli
+  20:	de bf       	out	0x3e, r29	; 62
+  22:	0f be       	out	0x3f, r0	; 63
+  24:	cd bf       	out	0x3d, r28	; 61
+
+        RAM_DATA_BYTE ad[ASSOCIATED_DATA_SIZE];
+
+        RAM_DATA_BYTE npub[CRYPTO_NPUBBYTES];
+
+        InitializeDevice();
+  26:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        InitializeData(data, DATA_SIZE);
+  2a:	60 e1       	ldi	r22, 0x10	; 16
+  2c:	70 e0       	ldi	r23, 0x00	; 0
+  2e:	ce 01       	movw	r24, r28
+  30:	8f 5a       	subi	r24, 0xAF	; 175
+  32:	9f 4f       	sbci	r25, 0xFF	; 255
+  34:	0e 94 00 00 	call	0	; 0x0 <main>
+        InitializeKey(key);
+  38:	ce 01       	movw	r24, r28
+  3a:	8f 5b       	subi	r24, 0xBF	; 191
+  3c:	9f 4f       	sbci	r25, 0xFF	; 255
+  3e:	0e 94 00 00 	call	0	; 0x0 <main>
+        InitializeAd(ad, ASSOCIATED_DATA_SIZE);
+  42:	60 e1       	ldi	r22, 0x10	; 16
+  44:	70 e0       	ldi	r23, 0x00	; 0
+  46:	ce 01       	movw	r24, r28
+  48:	c1 96       	adiw	r24, 0x31	; 49
+  4a:	0e 94 00 00 	call	0	; 0x0 <main>
+        InitializeNpub(npub);
+  4e:	ce 01       	movw	r24, r28
+  50:	81 96       	adiw	r24, 0x21	; 33
+  52:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        BEGIN_ENCRYPTION();
+  56:	0e 94 00 00 	call	0	; 0x0 <main>
+        crypto_aead_encrypt(c, &clen, data, sizeof(data), ad, sizeof(ad), npub, key);
+  5a:	ce 01       	movw	r24, r28
+  5c:	8f 5b       	subi	r24, 0xBF	; 191
+  5e:	9f 4f       	sbci	r25, 0xFF	; 255
+  60:	5c 01       	movw	r10, r24
+  62:	80 97       	sbiw	r24, 0x20	; 32
+  64:	6c 01       	movw	r12, r24
+  66:	20 e1       	ldi	r18, 0x10	; 16
+  68:	e2 2e       	mov	r14, r18
+  6a:	f1 2c       	mov	r15, r1
+  6c:	8e 01       	movw	r16, r28
+  6e:	0f 5c       	subi	r16, 0xCF	; 207
+  70:	1f 4f       	sbci	r17, 0xFF	; 255
+  72:	20 e1       	ldi	r18, 0x10	; 16
+  74:	30 e0       	ldi	r19, 0x00	; 0
+  76:	ae 01       	movw	r20, r28
+  78:	4f 5a       	subi	r20, 0xAF	; 175
+  7a:	5f 4f       	sbci	r21, 0xFF	; 255
+  7c:	be 01       	movw	r22, r28
+  7e:	6f 59       	subi	r22, 0x9F	; 159
+  80:	7f 4f       	sbci	r23, 0xFF	; 255
+  82:	80 97       	sbiw	r24, 0x20	; 32
+  84:	0e 94 00 00 	call	0	; 0x0 <main>
+        END_ENCRYPTION();
+  88:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        BEGIN_DECRYPTION();
+  8c:	0e 94 00 00 	call	0	; 0x0 <main>
+        int valid = crypto_aead_decrypt(data, &mlen, c, clen, ad, sizeof(ad), npub, key);
+  90:	a3 96       	adiw	r28, 0x23	; 35
+  92:	2e ad       	ldd	r18, Y+62	; 0x3e
+  94:	3f ad       	ldd	r19, Y+63	; 0x3f
+  96:	a3 97       	sbiw	r28, 0x23	; 35
+  98:	c6 01       	movw	r24, r12
+  9a:	ae 01       	movw	r20, r28
+  9c:	4f 5f       	subi	r20, 0xFF	; 255
+  9e:	5f 4f       	sbci	r21, 0xFF	; 255
+  a0:	be 01       	movw	r22, r28
+  a2:	6d 59       	subi	r22, 0x9D	; 157
+  a4:	7f 4f       	sbci	r23, 0xFF	; 255
+  a6:	c0 96       	adiw	r24, 0x30	; 48
+  a8:	0e 94 00 00 	call	0	; 0x0 <main>
+  ac:	8c 01       	movw	r16, r24
+        END_DECRYPTION();
+  ae:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        DONE();
+        StopDevice();
+  b2:	0e 94 00 00 	call	0	; 0x0 <main>
+
+        return valid;
+}
+  b6:	c8 01       	movw	r24, r16
+  b8:	cc 59       	subi	r28, 0x9C	; 156
+  ba:	df 4f       	sbci	r29, 0xFF	; 255
+  bc:	0f b6       	in	r0, 0x3f	; 63
+  be:	f8 94       	cli
+  c0:	de bf       	out	0x3e, r29	; 62
+  c2:	0f be       	out	0x3f, r0	; 63
+  c4:	cd bf       	out	0x3d, r28	; 61
+  c6:	df 91       	pop	r29
+  c8:	cf 91       	pop	r28
+  ca:	1f 91       	pop	r17
+  cc:	0f 91       	pop	r16
+  ce:	ff 90       	pop	r15
+  d0:	ef 90       	pop	r14
+  d2:	df 90       	pop	r13
+  d4:	cf 90       	pop	r12
+  d6:	bf 90       	pop	r11
+  d8:	af 90       	pop	r10
+  da:	08 95       	ret

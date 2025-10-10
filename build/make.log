@@ -1,0 +1,23 @@
+---------- Begin cleaning: ladybug-128_vavr8 ----------
+rm -f 
+---------- End cleaning: ladybug-128_vavr8 ----------
+Building with DEBUG flag set to 7 ...
+Building with SCENARIO flag set to 0 ...
+Building with MEASURE_CYCLE_COUNT flag NOT set ...
+Building with COMPILER_OPTIONS flag set to -Os -funsigned-char -fno-strict-aliasing -DMEASURE_STACK_SECTIONS=1 -Wl,@lb.ldopts ...
+---------- Start building ladybug-128_vavr8 ----------
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ./../source/avr_glue.c -I./../source -I./../../../common -o ./../build/avr_glue.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ./../source/crypto_aead.c -I./../source -I./../../../common -o ./../build/crypto_aead.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ./../source/keep_markers.c -I./../source -I./../../../common -o ./../build/keep_markers.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ./../source/test_vectors.c -I./../source -I./../../../common -o ./../build/test_vectors.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ../../../common/felics/main_check.c -I./../source -I./../../../common -o ./../build/felics_main_check.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D DEBUG=7 -D SCENARIO=0 -Os -funsigned-char -fno-strict-aliasing              -DMEASURE_STACK_SECTIONS=1              -Wl,@lb.ldopts ../../../common/felics/common.c -I./../source -I./../../../common -o ./../build/felics_common.o
+avr-gcc -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr ./../build/avr_glue.o ./../build/crypto_aead.o ./../build/keep_markers.o ./../build/test_vectors.o ./../build/felics_main_check.o ./../build/felics_common.o  -o ./../build/felics_check.elf
+avr-objdump -dSt ./../build/avr_glue.o > ./../build/avr_glue.lst
+avr-objdump -dSt ./../build/crypto_aead.o > ./../build/crypto_aead.lst
+avr-objdump -dSt ./../build/keep_markers.o > ./../build/keep_markers.lst
+avr-objdump -dSt ./../build/test_vectors.o > ./../build/test_vectors.lst
+avr-objdump -dSt ./../build/felics_check.elf > ./../build/felics_check.lst
+avr-objdump -dSt ./../build/felics_main_check.o > ./../build/felics_main_check.lst
+avr-objdump -dSt ./../build/felics_common.o > ./../build/felics_common.lst
+---------- End building ladybug-128_vavr8 ----------

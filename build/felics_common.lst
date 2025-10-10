@@ -1,0 +1,180 @@
+
+./../build/felics_common.o:     file format elf32-avr
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 common.c
+00000000 l    d  .text	00000000 .text
+00000000 l    d  .data	00000000 .data
+00000000 l    d  .bss	00000000 .bss
+0000003e l       *ABS*	00000000 __SP_H__
+0000003d l       *ABS*	00000000 __SP_L__
+0000003f l       *ABS*	00000000 __SREG__
+0000003b l       *ABS*	00000000 __RAMPZ__
+00000000 l       *ABS*	00000000 __tmp_reg__
+00000001 l       *ABS*	00000000 __zero_reg__
+00000000 l    d  .text.BeginEncryption	00000000 .text.BeginEncryption
+00000000 l    d  .text.EndEncryption	00000000 .text.EndEncryption
+00000000 l    d  .text.BeginDecryption	00000000 .text.BeginDecryption
+00000000 l    d  .text.EndDecryption	00000000 .text.EndDecryption
+00000000 l    d  .text.InitializeDevice	00000000 .text.InitializeDevice
+00000000 l    d  .text.StopDevice	00000000 .text.StopDevice
+00000000 l    d  .text.InitializeKey	00000000 .text.InitializeKey
+00000000 l    d  .text.InitializeState	00000000 .text.InitializeState
+00000000 l    d  .text.InitializeData	00000000 .text.InitializeData
+00000000 l    d  .text.InitializeAd	00000000 .text.InitializeAd
+00000000 l    d  .text.InitializeNpub	00000000 .text.InitializeNpub
+00000000 l    d  .stab	00000000 .stab
+00000000 l    d  .stabstr	00000000 .stabstr
+00000000 l    d  .comment	00000000 .comment
+00000000 g     F .text.BeginEncryption	00000002 BeginEncryption
+00000000 g     F .text.EndEncryption	00000002 EndEncryption
+00000000 g     F .text.BeginDecryption	00000002 BeginDecryption
+00000000 g     F .text.EndDecryption	00000002 EndDecryption
+00000000 g     F .text.InitializeDevice	00000002 InitializeDevice
+00000000 g     F .text.StopDevice	00000002 StopDevice
+00000000 g     F .text.InitializeKey	00000012 InitializeKey
+00000000         *UND*	00000000 expectedKey
+00000000 g     F .text.InitializeState	00000012 InitializeState
+00000000         *UND*	00000000 expectedPlaintext
+00000000 g     F .text.InitializeData	0000001c InitializeData
+00000000 g     F .text.InitializeAd	0000000a InitializeAd
+00000000         *UND*	00000000 expectedAssociated
+00000000         *UND*	00000000 memcpy
+00000000 g     F .text.InitializeNpub	00000012 InitializeNpub
+00000000         *UND*	00000000 expectedNonce
+
+
+
+Disassembly of section .text.BeginEncryption:
+
+00000000 <BeginEncryption>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	08 95       	ret
+
+Disassembly of section .text.EndEncryption:
+
+00000000 <EndEncryption>:
+   0:	08 95       	ret
+
+Disassembly of section .text.BeginDecryption:
+
+00000000 <BeginDecryption>:
+   0:	08 95       	ret
+
+Disassembly of section .text.EndDecryption:
+
+00000000 <EndDecryption>:
+   0:	08 95       	ret
+
+Disassembly of section .text.InitializeDevice:
+
+00000000 <InitializeDevice>:
+   0:	08 95       	ret
+
+Disassembly of section .text.StopDevice:
+
+00000000 <StopDevice>:
+   0:	08 95       	ret
+
+Disassembly of section .text.InitializeKey:
+
+00000000 <InitializeKey>:
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeKey+0x10>
+}
+  10:	08 95       	ret
+
+Disassembly of section .text.InitializeState:
+
+00000000 <InitializeState>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeState+0x10>
+}
+  10:	08 95       	ret
+
+Disassembly of section .text.InitializeData:
+
+00000000 <InitializeData>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	30 e0       	ldi	r19, 0x00	; 0
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	20 e0       	ldi	r18, 0x00	; 0
+   4:	26 17       	cp	r18, r22
+   6:	37 07       	cpc	r19, r23
+   8:	01 f4       	brne	.+0      	; 0xa <InitializeData+0xa>
+   a:	08 95       	ret
+   c:	46 2f       	mov	r20, r22
+   e:	42 1b       	sub	r20, r18
+}
+  10:	fc 01       	movw	r30, r24
+  12:	41 93       	st	Z+, r20
+  14:	cf 01       	movw	r24, r30
+  16:	2f 5f       	subi	r18, 0xFF	; 255
+  18:	3f 4f       	sbci	r19, 0xFF	; 255
+  1a:	00 c0       	rjmp	.+0      	; 0x1c <__zero_reg__+0x1b>
+
+Disassembly of section .text.InitializeAd:
+
+00000000 <InitializeAd>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	ab 01       	movw	r20, r22
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	60 e0       	ldi	r22, 0x00	; 0
+   4:	70 e0       	ldi	r23, 0x00	; 0
+   6:	0c 94 00 00 	jmp	0	; 0x0 <InitializeAd>
+
+Disassembly of section .text.InitializeNpub:
+
+00000000 <InitializeNpub>:
+    memcpy(ad, expectedAssociated, adlen);
+}
+
+
+void InitializeNpub(uint8_t *npub)
+{
+   0:	dc 01       	movw	r26, r24
+    memcpy(npub, expectedNonce, CRYPTO_NPUBBYTES);
+   2:	90 e1       	ldi	r25, 0x10	; 16
+   4:	e0 e0       	ldi	r30, 0x00	; 0
+   6:	f0 e0       	ldi	r31, 0x00	; 0
+   8:	01 90       	ld	r0, Z+
+   a:	0d 92       	st	X+, r0
+   c:	9a 95       	dec	r25
+   e:	01 f4       	brne	.+0      	; 0x10 <InitializeNpub+0x10>
+}
+  10:	08 95       	ret

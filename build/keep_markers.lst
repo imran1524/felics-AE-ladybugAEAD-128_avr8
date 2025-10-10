@@ -1,0 +1,32 @@
+
+./../build/keep_markers.o:     file format elf32-avr
+
+SYMBOL TABLE:
+00000000 l    df *ABS*	00000000 keep_markers.c
+00000000 l    d  .text	00000000 .text
+00000000 l    d  .data	00000000 .data
+00000000 l    d  .bss	00000000 .bss
+0000003e l       *ABS*	00000000 __SP_H__
+0000003d l       *ABS*	00000000 __SP_L__
+0000003f l       *ABS*	00000000 __SREG__
+0000003b l       *ABS*	00000000 __RAMPZ__
+00000000 l       *ABS*	00000000 __tmp_reg__
+00000001 l       *ABS*	00000000 __zero_reg__
+00000000 l    d  .data.k3	00000000 .data.k3
+00000000 l     O .data.k3	00000002 k3
+00000000 l    d  .data.k2	00000000 .data.k2
+00000000 l     O .data.k2	00000002 k2
+00000000 l    d  .data.k1	00000000 .data.k1
+00000000 l     O .data.k1	00000002 k1
+00000000 l    d  .data.k0	00000000 .data.k0
+00000000 l     O .data.k0	00000002 k0
+00000000 l    d  .stab	00000000 .stab
+00000000 l    d  .stabstr	00000000 .stabstr
+00000000 l    d  .comment	00000000 .comment
+00000000         *UND*	00000000 EndDecryption
+00000000         *UND*	00000000 BeginDecryption
+00000000         *UND*	00000000 EndEncryption
+00000000         *UND*	00000000 BeginEncryption
+00000000         *UND*	00000000 __do_copy_data
+
+

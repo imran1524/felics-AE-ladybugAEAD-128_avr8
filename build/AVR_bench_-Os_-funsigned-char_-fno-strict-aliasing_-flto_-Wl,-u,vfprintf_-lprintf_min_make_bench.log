@@ -1,0 +1,18 @@
+Building with DEBUG flag NOT set ...
+Building with SCENARIO flag set to 1 ...
+Building with MEASURE_CYCLE_COUNT flag NOT set ...
+Building with COMPILER_OPTIONS flag set to -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ...
+---------- Start building ladybug-128_vavr8 ----------
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D SCENARIO=1 -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ./../source/avr_glue.c -I./../source -I./../../../common -o ./../build/avr_glue.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D SCENARIO=1 -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ./../source/crypto_aead.c -I./../source -I./../../../common -o ./../build/crypto_aead.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D SCENARIO=1 -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ./../source/test_vectors.c -I./../source -I./../../../common -o ./../build/test_vectors.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D SCENARIO=1 -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ../../../common/felics/main_bench.c -I./../source -I./../../../common -o ./../build/felics_main_bench.o
+avr-gcc -c -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr -D AVR -D SCENARIO=1 -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min ../../../common/felics/common.c -I./../source -I./../../../common -o ./../build/felics_common.o
+avr-gcc -std=c99 -mmcu=atmega128 -g -fdata-sections -ffunction-sections -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors -Wl,--gc-sections -Wl,--relax -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 -I/opt/felics/simavr/include/simavr/avr ./../build/avr_glue.o ./../build/crypto_aead.o ./../build/test_vectors.o ./../build/felics_main_bench.o ./../build/felics_common.o  -o ./../build/felics_bench.elf
+avr-objdump -dSt ./../build/avr_glue.o > ./../build/avr_glue.lst
+avr-objdump -dSt ./../build/crypto_aead.o > ./../build/crypto_aead.lst
+avr-objdump -dSt ./../build/test_vectors.o > ./../build/test_vectors.lst
+avr-objdump -dSt ./../build/felics_bench.elf > ./../build/felics_bench.lst
+avr-objdump -dSt ./../build/felics_main_bench.o > ./../build/felics_main_bench.lst
+avr-objdump -dSt ./../build/felics_common.o > ./../build/felics_common.lst
+---------- End building ladybug-128_vavr8 ----------

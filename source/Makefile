@@ -1,118 +1,88 @@
-# Makefile for the FELICS AVR project
+# Top-level Makefile for ladybug-128 AVR8 experiments
 
-# ===== Toolchain / target (override from CLI if you want) =====
-CC          ?= avr-gcc
+SHELL := /bin/bash
+
+# ----- Paths -----
+FELICS_ROOT ?= $(CURDIR)
+CIPHER_NAME ?= ladybug-128_vavr8
+CIPHER_DIR  ?= $(FELICS_ROOT)/source/ciphers/$(CIPHER_NAME)
+BUILD_DIR   ?= $(CIPHER_DIR)/build
+
+# ----- Build config -----
+ARCH        ?= AVR
+IMPL        ?= avr8
+DEBUG       ?= 7
 MCU         ?= atmega128
-TARGET_DIR  ?= ./../build
-TARGET_NAME ?= felics_check
-TARGET       = $(TARGET_DIR)/$(TARGET_NAME).elf
+F_CPU       ?= 8000000
 
-# ===== Build-time knobs (override: make SCENARIO=2 DEBUG=7 TRACE=1 PAD_EXACT=1) =====
-SCENARIO ?= 0
-DEBUG    ?= 7
-TRACE    ?= 0          # 1 -> -DLB_TRACE
-ROM_RAM  ?= 1          # 1 -> -DLB_ROM_FORCE_RAM (read constants from RAM)
-PAD_EXACT   ?= 1       # 1 -> -DLB_PAD_EXACT_MULTIPLE_MSG
-PAD_EMPTY_AD?= 0       # 1 -> -DLB_PAD_EMPTY_AD
-PAD_EMPTY_MSG?=0       # 1 -> -DLB_PAD_EMPTY_MSG
+# Keep include paths out of OPTIONS (prevents path-in-filename bug in metrics script).
+# Point GCC to simavr headers via CPATH instead.
+SIMAVR_INC  ?= /usr/include/simavr/avr
+export CPATH := $(SIMAVR_INC):$(CPATH)
 
-# Extra flags from outside (OPTS="..."), will be appended to CFLAGS/LDFLAGS
-OPTS      ?=
-OPTS_C    ?=
-OPTS_LD   ?=
+# Core compiler/linker options (safe for metrics script filenames)
+CFLAGS_BASE ?= -Os -funsigned-char -fno-strict-aliasing -flto -Wl,-u,vfprintf -lprintf_min
+CFLAGS_CHECK?= $(CFLAGS_BASE) -DLB_TRACE -DLB_ROM_FORCE_RAM
 
-# ===== Sources =====
-SRCS =  ./../source/avr_glue.c \
-        ./../source/crypto_aead.c \
-        ./../source/test_vectors.c \
-        ../../../common/felics/main_check.c \
-        ../../../common/felics/common.c
+# Scenarios to run
+SCENARIOS   ?= 0 1 2 3
 
-# Map sources to objects into build dir
-OBJS = $(patsubst ./../source/%.c,$(TARGET_DIR)/%.o,$(filter ./../source/%.c,$(SRCS)))
-OBJS += $(patsubst ../../../common/felics/%.c,$(TARGET_DIR)/felics_%.o,$(filter ../../../common/felics/%.c,$(SRCS)))
+.PHONY: help all check run felics metrics logs clean deepclean \
+        log-scenario-% one
 
-# ===== Includes =====
-INCLUDES = -I./../source -I./../../../common -I/opt/felics/simavr/include/simavr/avr
+help:
+	@echo "Targets:"
+	@echo "  make check           # build+run all scenarios (0..3) and save logs"
+	@echo "  make one S=1         # build+run one scenario, e.g. S=1"
+	@echo "  make felics          # run scripts/felics-run (metrics collection)"
+	@echo "  make metrics         # alias of felics"
+	@echo "  make logs            # list scenario logs"
+	@echo "  make clean           # clean cipher build dir"
+	@echo "  make deepclean       # git clean -xfd (be careful)"
+	@echo ""
+	@echo "Variables you can override:"
+	@echo "  SIMAVR_INC=$(SIMAVR_INC)"
+	@echo "  MCU=$(MCU)  F_CPU=$(F_CPU)  DEBUG=$(DEBUG)"
+	@echo "  CFLAGS_BASE='$(CFLAGS_BASE)'"
 
-# ===== Defines =====
-DEFINES  = -DAVR -DDEBUG=$(DEBUG) -DSCENARIO=$(SCENARIO)
-ifeq ($(TRACE),1)
-  DEFINES += -DLB_TRACE
+all: check felics
+
+# ----- Scenario runs (direct make of the cipher, with emulator) -----
+check: $(SCENARIOS:%=log-scenario-%)
+
+one: ## run one scenario: make one S=2
+ifndef S
+	$(error Please provide S=0..3)
 endif
-ifeq ($(ROM_RAM),1)
-  DEFINES += -DLB_ROM_FORCE_RAM
-endif
-ifeq ($(PAD_EXACT),1)
-  DEFINES += -DLB_PAD_EXACT_MULTIPLE_MSG
-endif
-ifeq ($(PAD_EMPTY_AD),1)
-  DEFINES += -DLB_PAD_EMPTY_AD
-endif
-ifeq ($(PAD_EMPTY_MSG),1)
-  DEFINES += -DLB_PAD_EMPTY_MSG
-endif
+	$(MAKE) log-scenario-$(S)
 
-# ===== C/LD flags =====
-CFLAGS = -std=c99 -mmcu=$(MCU) -g \
-         -fdata-sections -ffunction-sections \
-         -Wcast-align -Wsign-compare -Waggregate-return -Wunused -Wfatal-errors \
-         -Os -funsigned-char -fno-strict-aliasing -flto \
-         $(DEFINES) $(INCLUDES) $(OPTS) $(OPTS_C)
+log-scenario-%:
+	@echo "== Building & running scenario $* for $(CIPHER_NAME) =="
+	@$(MAKE) -C "$(BUILD_DIR)" -f ../../../common/cipher.mk \
+		ARCHITECTURE=$(ARCH) \
+		IMPLEMENTATION_VERSION=$(IMPL) \
+		SCENARIO=$* \
+		DEBUG=$(DEBUG) \
+		COMPILER_OPTIONS='$(CFLAGS_CHECK)' \
+		clean felics_check.elf
+	@ELF="$(BUILD_DIR)/felics_check.elf"; \
+	 LOG="$(BUILD_DIR)/scenario_$*.log"; \
+	 if command -v run_avr >/dev/null 2>&1; then \
+	   run_avr -m $(MCU) -f $(F_CPU) $$ELF | tee $$LOG; \
+	 else \
+	   simavr  -m $(MCU) -f $(F_CPU) $$ELF | tee $$LOG; \
+	 fi
 
-# IMPORTANT: put objects BEFORE libraries; libraries go in LDLIBS (after objs)
-LDFLAGS = -mmcu=$(MCU) -Wl,--gc-sections -Wl,--relax \
-          -Wl,--undefined=_mmcu,--section-start=.mmcu=0x910000 \
-          $(OPTS) $(OPTS_LD)
-LDLIBS  = -Wl,-u,vfprintf -lprintf_min
+logs:
+	@ls -1 "$(BUILD_DIR)"/scenario_*.log 2>/dev/null || echo "No logs yet."
 
-# ===== Default =====
-all: $(TARGET)
+# ----- Metrics (felics-run wrapper) -----
+felics metrics:
+	./scripts/felics-run -a $(ARCH) --options '$(CFLAGS_BASE)' $(CIPHER_NAME)
 
-# ===== Link =====
-$(TARGET): $(OBJS)
-	@echo "Linking $@"
-	@mkdir -p $(TARGET_DIR)
-	$(CC) $(LDFLAGS) $^ -o $@ $(LDLIBS)
-	@echo "Build complete -> $(TARGET)"
-
-# ===== Compile rules =====
-$(TARGET_DIR)/%.o: ./../source/%.c
-	@echo "Compiling $<"
-	@mkdir -p $(TARGET_DIR)
-	$(CC) -c $(CFLAGS) $< -o $@
-
-$(TARGET_DIR)/felics_%.o: ../../../common/felics/%.c
-	@echo "Compiling $<"
-	@mkdir -p $(TARGET_DIR)
-	$(CC) -c $(CFLAGS) $< -o $@
-
-# ===== Run under AVR simulator if available =====
-# Usage: make run   (optionally RUN_ARGS="-m atmega128 -f 8000000")
-RUN_ARGS ?= -m $(MCU) -f 8000000
-run: $(TARGET)
-	@if command -v run_avr >/dev/null; then \
-	  echo "Running with run_avr"; \
-	  run_avr $(RUN_ARGS) $(TARGET); \
-	elif command -v simavr >/dev/null; then \
-	  echo "Running with simavr"; \
-	  simavr $(RUN_ARGS) $(TARGET); \
-	else \
-	  echo "No AVR simulator (run_avr/simavr) found."; \
-	  exit 1; \
-	fi
-
-# ===== Convenience: build 4 FELICS scenarios with the same flags =====
-scenarios:
-	@for s in 0 1 2 3; do \
-	  $(MAKE) --no-print-directory clean all SCENARIO=$$s || exit 1; \
-	  $(MAKE) --no-print-directory run SCENARIO=$$s || true; \
-	done
-
-# ===== Clean =====
+# ----- Cleaning -----
 clean:
-	@echo "Cleaning build directory..."
-	@rm -f $(TARGET_DIR)/*.o $(TARGET)
-	@echo "Clean complete."
+	@$(MAKE) -C "$(BUILD_DIR)" -f ../../../common/cipher.mk clean || true
 
-.PHONY: all clean run scenarios
+deepclean:
+	git clean -xfd -e .vscode -e .idea
