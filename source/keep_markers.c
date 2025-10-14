@@ -1,14 +1,23 @@
 // ~/felics-ae/source/ciphers/ladybug-128_vavr8/source/keep_markers.c
-#include <stdint.h>
+// Strong, minimal definitions: exactly `nop; ret` each (no weak, no constructor).
+__asm__(
+  ".global BeginEncryption\n"
+  "BeginEncryption:\n\t"
+  "nop\n\t"
+  "ret\n\t"
 
-/* Declared in ../../../common/felics/common.c */
-extern void BeginEncryption(void);
-extern void EndEncryption(void);
-extern void BeginDecryption(void);
-extern void EndDecryption(void);
+  ".global EndEncryption\n"
+  "EndEncryption:\n\t"
+  "nop\n\t"
+  "ret\n\t"
 
-/* Taking addresses forces the symbols to exist; 'used' keeps these refs. */
-__attribute__((used)) static void * volatile k0 = (void*)BeginEncryption;
-__attribute__((used)) static void * volatile k1 = (void*)EndEncryption;
-__attribute__((used)) static void * volatile k2 = (void*)BeginDecryption;
-__attribute__((used)) static void * volatile k3 = (void*)EndDecryption;
+  ".global BeginDecryption\n"
+  "BeginDecryption:\n\t"
+  "nop\n\t"
+  "ret\n\t"
+
+  ".global EndDecryption\n"
+  "EndDecryption:\n\t"
+  "nop\n\t"
+  "ret\n\t"
+);

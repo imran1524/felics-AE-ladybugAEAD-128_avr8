@@ -1,0 +1,18 @@
+/* markers_avr.S — force-visible labels for GDB stack markers (AVR) */
+    .section .text.markers,"ax",@progbits
+
+    .global BeginEncryption
+BeginEncryption:
+    ret
+
+    .global EndEncryption
+EndEncryption:
+    ret
+
+    .global BeginDecryption
+BeginDecryption:
+    ret
+
+    .global EndDecryption
+EndDecryption:
+    ret
